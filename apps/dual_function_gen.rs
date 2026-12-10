@@ -9,7 +9,7 @@ pub const CHANNELS: usize = 8;
 pub const PARAMS: usize = 0;
 
 pub static CONFIG: Config<PARAMS> = Config::new(
-    "MATHS 2",
+    "Dual Function Gen",
     "Dual independent function generators with bipolar attenuverters",
     Color::Cyan,
     AppIcon::AdEnv,
@@ -193,7 +193,7 @@ pub async fn run(app: &App<CHANNELS>) {
     let buttons = app.use_buttons();
     let leds = app.use_leds();
 
-    // Physical channels 1-4: MATHS CH 1; 5-8: MATHS CH 2.
+    // Physical channels 1-4: CH 1; 5-8: CH 2.
     let ch1_signal = app.make_in_jack(0, Range::_0_10V).await;
     let ch1_rise_cv = app.make_in_jack(1, Range::_0_10V).await;
     let ch1_fall_cv = app.make_in_jack(2, Range::_0_10V).await;
