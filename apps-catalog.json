@@ -187,7 +187,7 @@
   },
   {
     "appId": 132,
-    "module": "maths2",
+    "module": "dual_function_gen",
     "author": "sterjiu",
     "version": "0.1.0"
   }
