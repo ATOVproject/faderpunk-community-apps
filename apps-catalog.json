@@ -186,6 +186,12 @@
     "version": "0.1.0"
   },
   {
+    "appId": 132,
+    "module": "dual_function_gen",
+    "author": "sterjiu",
+    "version": "0.1.0"
+  },
+  {
     "appId": 133,
     "module": "chord_looper",
     "author": "ATOVproject",
