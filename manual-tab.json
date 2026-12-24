@@ -1876,23 +1876,23 @@
   {
     "appId": 133,
     "title": "Chord Looper",
-    "description": "Background chord progression: play the current chord with the button and loop the rhythm",
+    "description": "Play chords from a background progression and loop your rhythm",
     "icon": "note",
     "color": "Pink",
     "category": "Melody Sequencers",
-    "text": "A silent chord progression runs in the background, one chord per bar, locked to the clock. Press the button to play whichever chord is current; your presses are recorded on a 4 or 8 bar loop that then plays back by itself. Output is MIDI only and runs through the global quantizer.\n\n#### Progressions\nThe fader picks one of eight classic progressions (the bottom LED colour shows which):\n1. Pop: I V vi IV\n2. 50s doo-wop: I vi IV V\n3. Jazz ii-V-I\n4. Rhythm-changes turnaround\n5. Minor: i VI III VII\n6. Andalusian: i VII VI V\n7. Canon (Pachelbel): I V vi iii IV I IV V\n8. Eight-bar blues\n\nIn 4-bar mode the first four chords of each progression play. The recorded loop stores only when you pressed and for how long, so changing the progression re-harmonises the same rhythm.\n\n#### Playing and recording\n- **Button** plays the current chord while held. The press and its length are recorded on a 1/16 note grid and loop from then on. A new press on the same step overwrites it.\n- **Shift + button** erases the recorded sequence.\n- Recording needs a running clock. Without one the button still plays chords (bar 1) but nothing is recorded.\n\n#### Gate input\nWith **Gate input** on, a gate on the jack plays the current chord like the button (rising edge starts it, falling edge releases it). **Record gate input** decides whether gate hits are recorded into the loop. Turn **Gate input** off to leave the jack unused.\n\n#### Quantizer\nChord tones are written relative to the tonic and snapped to the global scale, so choose a scale that suits the progression (for example a minor scale for the minor progressions). With the global key set to Off or **Bypass quantizer** on, chords play exactly as written. The **Base note** sets the lowest octave of the chords.",
+    "text": "A chord progression runs silently in the background, one chord per bar, locked to the clock. The button plays whichever chord is current, and your presses are recorded into a loop that plays back on its own. You play the rhythm, the app supplies the harmony. Output is MIDI only.\n\n#### Quick start\n1. Start the clock.\n2. Pick a progression with the fader.\n3. Tap or hold the button in time. The loop plays your rhythm back from the next pass.\n4. Move the fader to hear the same rhythm over another progression. **Shift + button** clears the loop.\n\n#### Progressions\nThe fader picks one of eight progressions, and the bottom LED shows which one in its colour. The loop is 4 or 8 bars long (**Length**, 8 by default). The chords after the | only play in 8-bar mode.\n\n1. **Pop** (blue): I V vi IV | I V IV V\n2. **50s doo-wop** (green): I vi IV V | I vi ii V\n3. **Jazz ii-V-I** (rose): ii7 V7 Imaj7 Imaj7 | ii7 V7 Imaj7 vi7\n4. **Rhythm changes** (orange): Imaj7 vi7 ii7 V7 | iii7 VI7 ii7 V7\n5. **Minor** (cyan): i VI III VII | i VI iv V\n6. **Andalusian** (pink): i VII VI V | i VII VI V\n7. **Canon** (violet): I V vi iii | IV I IV V\n8. **Eight-bar blues** (yellow): I7 V7 IV7 IV7 | I7 V7 I7 V7\n\n#### Playing and recording\n- **Button** plays the current chord for as long as you hold it. Each press is recorded with its length on a 1/16 note grid and loops from then on. A new press on a step that already has one replaces it.\n- Only the rhythm is recorded, not which chord played, so changing the progression re-harmonises the loop.\n- While you hold a chord, the loop's own hits are skipped, so playing over the loop never doubles notes.\n- **Shift + button** erases the whole loop.\n- Recording needs a running clock. Without one the button still plays the first chord of the progression, but nothing is recorded. Stopping the clock releases any chord the loop is holding.\n- The button LED is dim while the loop is empty, brighter once it holds a recording, and fully lit while a chord sounds.\n\n#### Gate input\nWith **Gate input** on (the default), a gate on the jack plays the current chord just like the button: the rising edge starts it and the falling edge releases it. The threshold is about 1 V. Gate hits are only recorded into the loop if **Record gate input** is on (off by default). Turn **Gate input** off to leave the jack unused.\n\n#### Key and base note\n- Chord tones are written relative to the tonic of the global key and snapped to the global scale. Pick a scale that suits the progression, for example a minor scale for Minor and Andalusian: a major scale bends the minor chords to fit. With the global key set to Off, chords play exactly as written.\n- **Base note** sets the octave the chords are voiced in. Keep it on a C so the chords stay in the global key, since any other note shifts every chord by that interval. With the global key Off, the Base note is the key the progression plays in.",
     "channels": [
       {
         "jackTitle": "Gate in",
-        "jackDescription": "Optional gate that plays the current chord (Gate input param).",
+        "jackDescription": "Plays the current chord like the button, when **Gate input** is on.",
         "faderTitle": "Progression",
-        "faderDescription": "Selects one of eight chord progressions.",
+        "faderDescription": "Picks one of the eight progressions.",
         "fnTitle": "Play / record",
-        "fnDescription": "Plays the current chord; presses are recorded and looped.",
-        "fnPlusShiftTitle": "Erase",
-        "fnPlusShiftDescription": "Shift + button erases the recorded sequence.",
-        "ledTop": "Beat indicator (brighter on bar 1)",
-        "ledBottom": "Progression colour"
+        "fnDescription": "Hold to play the current chord. Every press is recorded into the loop.",
+        "fnPlusShiftTitle": "Erase loop",
+        "fnPlusShiftDescription": "Clears the recorded loop.",
+        "ledTop": "Blinks on each beat, brighter at the start of the loop",
+        "ledBottom": "Colour of the selected progression"
       }
     ],
     "params": [
